@@ -70,8 +70,8 @@ make lint           # python syntax, shellcheck, and the "no machine data commit
 
 ## Infrastructure setup and past trials
 
-<!-- Self-hosting / runner setup, deployment notes, and the experiments that
-     were tried and rejected. To be written. -->
+Recommended setup: [Strata](https://github.com/niko1221/strata) with Inkling-2-Mini-SQ-10, 131K context at q8. Average write speed is 14 tok/s.
+Past setups to be added
 
 ## License
 
