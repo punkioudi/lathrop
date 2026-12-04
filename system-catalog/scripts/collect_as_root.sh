@@ -129,9 +129,11 @@ printf 'version=%s\nstarted=%s\nstatus=running\nrun_user=%s uid=%s gid=%s\nout_d
 
 cleanup() {
   local rc=$?
+  local status="done"
+  [[ $rc -eq 0 ]] || status="failed"
   printf 'finished=%s\nstatus=%s\nexit=%s\n' \
     "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-    "$(if [[ $rc -eq 0 ]]; then echo done; else echo failed; fi)" "$rc" >> "$JOURNAL"
+    "$status" "$rc" >> "$JOURNAL"
 
   # hand everything back to the invoking user: steps 2-5 (validate, identify,
   # set_exposure, finalize) run unprivileged and rewrite these files in place.

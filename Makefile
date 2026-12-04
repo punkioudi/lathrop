@@ -33,11 +33,17 @@ py-syntax:
 	@find $(SKILLS) tests -name '*.py' -exec sh -c 'head -1 "$$1" | grep -q "^#!" && test -x "$$1" || { echo "not executable: $$1"; exit 1; }' _ {} \;
 	@echo "ok   python compiles, shebang scripts are executable"
 
+# find, not a glob: a skill with no .sh files must not pass a literal '*'
 sh-lint:
-	@if command -v shellcheck >/dev/null; then \
-		shellcheck -S warning $(SKILLS:%=%/scripts/*.sh) && echo "ok   shellcheck clean"; \
-	else \
+	@if ! command -v shellcheck >/dev/null; then \
 		echo "skip shellcheck (not installed)"; \
+	else \
+		files=$$(find $(SKILLS) -type f -name '*.sh' | sort); \
+		if [ -z "$$files" ]; then \
+			echo "skip shellcheck (no shell scripts)"; \
+		else \
+			echo "$$files" | xargs shellcheck -S warning && echo "ok   shellcheck clean"; \
+		fi; \
 	fi
 
 # Everything under data/ describes one real machine. It must never be tracked.

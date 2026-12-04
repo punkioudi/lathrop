@@ -1,0 +1,6 @@
+# Every file under data/ describes one real machine (inventory, caches, advisory).
+# It must never be committed; `make data-leak-check` is the backstop.
+data/
+
+__pycache__/
+*.py[cod]

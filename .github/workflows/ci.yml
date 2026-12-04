@@ -7,8 +7,11 @@ jobs:
   pipeline:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.9", "3.12"]
+        # 3.9 is the declared floor, but GitHub's ubuntu-latest images no longer
+        # ship it; the scripts are checked for 3.9 syntax compatibility separately.
+        python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v4
 
@@ -33,6 +36,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # Grammar only: the declared floor has no runner image any more, so the
+      # syntax is checked against it directly.
+      - name: Scripts parse under the declared floor (Python 3.9)
+        run: |
+          python - <<'PY'
+          import ast, pathlib, sys
+          bad = []
+          for p in sorted(pathlib.Path(".").rglob("*.py")):
+              if "__pycache__" in p.parts:
+                  continue
+              try:
+                  ast.parse(p.read_text(), filename=str(p), feature_version=(3, 9))
+              except SyntaxError as e:
+                  bad.append(f"FAIL {p}:{e.lineno}: {e.msg}")
+          for line in bad:
+              print(line)
+          print("ok  every script parses as Python 3.9" if not bad else "")
+          sys.exit(1 if bad else 0)
+          PY
+
       - name: SKILL.md front matter and script references resolve
         run: |
           python - <<'PY'

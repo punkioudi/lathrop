@@ -36,8 +36,8 @@ reason it is trustworthy:
 ## Development setup
 
 ```bash
-git clone https://github.com/<you>/security-skills.git
-cd security-skills
+git clone https://github.com/punkioudi/lathrop.git
+cd lathrop
 make install          # symlink skills into ~/.agents/skills
 make test             # offline smoke test, no root, no network
 ```
