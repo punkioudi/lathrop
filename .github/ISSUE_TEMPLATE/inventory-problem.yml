@@ -1,0 +1,33 @@
+name: Inventory / collector problem
+description: system-catalog collected the wrong thing, crashed, or left a gap
+labels: system-catalog, bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do **not** paste `catalog.json`, `root_evidence.json` or your advisory
+        into this issue: they contain hostnames, interfaces, users, sudoers and
+        sshd config. Redact, or describe the entries in words.
+  - type: textarea
+    attributes:
+      label: What is wrong
+      placeholder: the collector, the command line, and what it produced
+  - type: textarea
+    attributes:
+      label: Evidence from the run
+      description: >
+        The `collection_gaps` entries (collector + reason only), the relevant
+        `probe ... rc=...` line from `collect_root.log`, and the catalog field
+        that is wrong - with the value redacted if it identifies a machine.
+  - type: textarea
+    attributes:
+      label: Expected
+      description: what a correct catalog entry would look like (synthetic purl is fine)
+  - type: input
+    attributes:
+      label: Distribution and version
+      placeholder: Debian 12, Ubuntu 24.04, Alpine 3.20 ...
+  - type: textarea
+    attributes:
+      label: Reproduction
+      description: the script + arguments that reproduce it, without network access if possible

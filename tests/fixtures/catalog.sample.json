@@ -1,0 +1,83 @@
+{
+  "host": "demo-server",
+  "collected_at": "2026-01-01T00:00:00Z",
+  "os": {
+    "id": "ubuntu",
+    "version": "24.04",
+    "kernel": "6.8.0-51-generic",
+    "reboot_required": false,
+    "auto_updates": true
+  },
+  "components": [
+    {"purl": "pkg:deb/ubuntu/openssl@3.0.13-1ubuntu2.4?distro=ubuntu-24.04",
+     "source": "dpkg", "location": "host"},
+    {"purl": "pkg:deb/ubuntu/openssh-server@1:9.6p1-3ubuntu13.4?distro=ubuntu-24.04",
+     "source": "dpkg", "location": "host"},
+    {"purl": "pkg:deb/ubuntu/avahi-daemon@0.8-13ubuntu6?distro=ubuntu-24.04",
+     "source": "dpkg", "location": "host"},
+    {"purl": "pkg:generic/gitea@1.21.4", "source": "manual", "location": "host"},
+    {"purl": "pkg:npm/undici@6.21.1", "source": "npm", "location": "host"},
+    {"purl": "pkg:pypi/requests@2.31.0", "source": "pip", "location": "host"},
+    {"purl": "pkg:deb/ubuntu/linux-kernel@6.8.0-51.52?distro=ubuntu-24.04",
+     "source": "dpkg", "location": "host"}
+  ],
+  "services": [
+    {"process": "sshd", "port": 22, "proto": "tcp", "bind": "0.0.0.0",
+     "exposure": "internet",
+     "component": "pkg:deb/ubuntu/openssh-server@1:9.6p1-3ubuntu13.4?distro=ubuntu-24.04",
+     "exe": "/usr/sbin/sshd",
+     "evidence": "root_evidence.json:socket_processes",
+     "exposure_reason": "firewall allows 22, bound to 0.0.0.0; rule 2 + router forward"},
+    {"process": "gitea", "port": 3000, "proto": "tcp", "bind": "0.0.0.0",
+     "exposure": "internet",
+     "component": "pkg:generic/gitea@1.21.4",
+     "exe": "/usr/local/bin/gitea",
+     "exposure_reason": "router port-forward 22443 -> 3000; rule 1"},
+    {"process": "avahi-daemon", "port": 5353, "proto": "udp", "bind": "0.0.0.0",
+     "exposure": "lan", "component": "pkg:deb/ubuntu/avahi-daemon@0.8-13ubuntu6?distro=ubuntu-24.04",
+     "exposure_reason": "bound to 0.0.0.0, no firewall filtering; rule 2"},
+    {"process": "cupsd", "port": 631, "proto": "tcp", "bind": "127.0.0.1",
+     "exposure": "local",
+     "component": "pkg:deb/ubuntu/openssl@3.0.13-1ubuntu2.4?distro=ubuntu-24.04",
+     "exposure_reason": "loopback bind; rule 3"}
+  ],
+  "hardening": {
+    "ssh_root_login": false,
+    "ssh_password_auth": true,
+    "ssh_ports": [22],
+    "ssh_config_source": "sshd -T (effective config, as root)",
+    "sudoers_lines": ["root ALL=(ALL:ALL) ALL"],
+    "ip_forward": 0,
+    "network_interfaces": [{"ifname": "eth0", "addresses": ["10.0.0.5"]}],
+    "firewall": {
+      "state": "nft",
+      "default_policy": "drop",
+      "allowed_ports": [22],
+      "parse": "nft -j list ruleset (as root)"
+    },
+    "root_evidence_resolved": {
+      "firewall": "ruleset read as root (policy=drop, 1 accepted port)",
+      "sshd": "effective config read with sshd -T"
+    }
+  },
+  "evidence_sources": {
+    "root_evidence": {
+      "file": "root_evidence.json",
+      "host": "demo-server",
+      "probes": [{"name": "sudoers", "rc": 0,
+                  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}]
+    }
+  },
+  "router": {
+    "port_forwards": [
+      {"external": 22443, "internal_host": "10.0.0.5", "internal_port": 3000,
+       "service": "gitea"}
+    ],
+    "notes": "demo fixture"
+  },
+  "unknowns": [],
+  "collection_gaps": [
+    {"collector": "collect_containers.sh",
+     "reason": "no container runtime (docker/podman) available"}
+  ]
+}

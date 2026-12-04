@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Raw system catalog",
+  "type": "object",
+  "required": ["host", "collected_at", "os", "components", "services", "hardening", "collection_gaps"],
+  "properties": {
+    "host": {"type": "string", "minLength": 1},
+    "collected_at": {"type": "string"},
+    "os": {
+      "type": "object",
+      "required": ["id", "version", "kernel"],
+      "properties": {
+        "id": {"type": "string"},
+        "version": {"type": "string"},
+        "kernel": {"type": "string"},
+        "reboot_required": {"type": "boolean"},
+        "auto_updates": {"type": ["boolean", "null"]}
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["purl", "source", "location"],
+        "properties": {
+          "purl": {"type": "string", "pattern": "^pkg:[a-z0-9.+-]+/"},
+          "source": {"type": "string"},
+          "location": {"type": "string"}
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["port", "proto", "bind", "exposure"],
+        "properties": {
+          "process": {"type": ["string", "null"]},
+          "component": {"type": ["string", "null"]},
+          "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+          "proto": {"type": "string", "enum": ["tcp", "udp"]},
+          "bind": {"type": "string"},
+          "exposure": {"type": ["string", "null"],
+                       "enum": ["internet", "lan", "local", null]},
+          "exe": {"type": ["string", "null"]},
+          "dpkg_package": {"type": ["string", "null"]},
+          "component_source": {"type": "string"},
+          "evidence": {"type": "string"},
+          "exposure_reason": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "hardening": {
+      "type": "object",
+      "properties": {
+        "ssh_root_login": {"type": ["boolean", "null"]},
+        "ssh_password_auth": {"type": ["boolean", "null"]},
+        "ssh_permit_root_login": {"type": "string"},
+        "ssh_ports": {"type": "array", "items": {"type": "integer"}},
+        "ssh_server_installed": {"type": "boolean"},
+        "ssh_config_source": {"type": "string"},
+        "sudoers_lines": {"type": ["array", "null"], "items": {"type": "string"}},
+        "sudoers_source": {"type": "string"},
+        "users_with_shell": {"type": "array", "items": {"type": "string"}},
+        "ip_forward": {"type": "integer", "enum": [0, 1]},
+        "network_interfaces": {"type": "array",
+                               "items": {"type": "object",
+                                         "required": ["ifname"],
+                                         "properties": {"ifname": {"type": "string"},
+                                                        "addresses": {"type": "array",
+                                                                      "items": {"type": "string"}}},
+                                         "additionalProperties": true}},
+        "firewall": {
+          "type": "object",
+          "properties": {
+            "state": {"type": ["string", "null"]},
+            "default_policy": {"type": ["string", "null"],
+                               "enum": ["accept", "drop", "deny", "unknown", null]},
+            "allowed_ports": {"type": ["array", "null"], "items": {"type": "integer"}},
+            "accepted_ports": {"type": "array", "items": {"type": "integer"}},
+            "chains": {"type": "array", "items": {"type": "object",
+                                                  "additionalProperties": true}},
+            "parse": {"type": "string"},
+            "ruleset_sha256": {"type": "string"},
+            "filtering": {"type": "string", "enum": ["none"]},
+            "sources": {"type": "object",
+                        "additionalProperties": {"type": "object",
+                                                 "additionalProperties": true}}
+          },
+          "additionalProperties": true
+        },
+        "upnp_mappings": {"type": "array"},
+        "root_evidence_resolved": {"type": "object",
+                               "propertyNames": {"type": "string"},
+                               "additionalProperties": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "evidence_sources": {
+      "type": "object",
+      "properties": {
+        "root_evidence": {
+          "type": "object",
+          "properties": {
+            "file": {"type": "string"},
+            "host": {"type": "string"},
+            "probes": {"type": "array",
+                       "items": {"type": "object",
+                                 "required": ["name", "rc", "sha256"],
+                                 "properties": {"name": {"type": "string"},
+                                                "rc": {"type": "integer"},
+                                                "sha256": {"type": "string"}}}}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "router": {"type": "object"},
+    "unknowns": {"type": "array"},
+    "collection_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["collector", "reason"],
+        "properties": {"collector": {"type": "string"}, "reason": {"type": "string"}}
+      }
+    }
+  },
+  "additionalProperties": true
+}

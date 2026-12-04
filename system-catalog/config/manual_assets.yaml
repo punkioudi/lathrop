@@ -1,0 +1,16 @@
+# Devices and services that cannot be scanned from this host.
+# Filled in by the user. Merged verbatim into the catalog.
+assets: []
+#  - name: ubnt-dream-machine
+#    type: router
+#    firmware: "3.2.10"
+#  - name: synology-nas
+#    type: nas
+#    firmware: "DSM 7.2.2"
+
+# Router port forwards (external -> internal). Used by step 4 exposure
+# classification: a forwarded port makes the service internet-facing.
+port_forwards: []
+#  - {external: 22443, internal_host: "192.168.1.10", internal_port: 443, service: gitea}
+
+notes: ""

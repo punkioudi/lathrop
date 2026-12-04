@@ -1,0 +1,66 @@
+{
+  "_note": "Synthetic fixture. The CVE/GHSA IDs (CVE-2099-*, GHSA-DEMO*) do not exist; they exist so the offline smoke test can assert matching behaviour without shipping real advisory data.",
+  "generated_at": "2026-01-01T00:00:00+00:00",
+  "config": {"window_days": {"nvd": 14, "ghsa": 30}, "sources": ["kev", "nvd", "ghsa"]},
+  "sources": {
+    "kev": {"count": 2, "feed_count": 2, "ok": true},
+    "nvd": {"count": 1, "feed_count": 1, "ok": true},
+    "ghsa": {"count": 1, "feed_count": 1, "ok": true}
+  },
+  "failures": [],
+  "threat_count": 4,
+  "kev_cve_count": 2,
+  "threats": [
+    {
+      "id": "CVE-2099-0001", "cve": "CVE-2099-0001", "source": "ghsa",
+      "source_url": "https://github.com/advisories/GHSA-DEMO0000001",
+      "summary": "critical - undici request splitting (fixture)",
+      "published": "2026-01-01T00:00:00Z", "kev": false, "ransomware": false,
+      "analyzed": true, "cvss_score": 9.8, "cvss_vector": null,
+      "products": ["undici"], "vendors": [],
+      "affected": [{"kind": "ecosystem", "ecosystem": "npm", "purl_type": "npm",
+                    "package": "undici", "range": "<= 6.21.1", "fixed": "6.21.2"}],
+      "sources": ["ghsa"],
+      "source_urls": ["https://github.com/advisories/GHSA-DEMO0000001"]
+    },
+    {
+      "id": "CVE-2099-0002", "cve": "CVE-2099-0002", "source": "kev",
+      "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "summary": "Gitea Improper Access Control (Gitea / Gitea) - fixture",
+      "published": "2026-01-01", "kev": true, "ransomware": false, "analyzed": true,
+      "kev_date": "2026-01-01", "required_action": "Apply per vendor guidance.",
+      "cvss_score": 9.8, "cvss_vector": null,
+      "products": ["Gitea"], "vendors": ["Gitea"],
+      "affected": [{"kind": "name", "product": "Gitea", "vendor": "Gitea"}],
+      "sources": ["kev"],
+      "source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+    },
+    {
+      "id": "CVE-2099-0003", "cve": "CVE-2099-0003", "source": "nvd",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2099-0003",
+      "summary": "OpenSSH authorization bypass (fixture)",
+      "published": "2026-01-01T00:00:00.000", "kev": false, "ransomware": false,
+      "analyzed": true, "cvss_score": 9.8, "cvss_vector": null,
+      "products": ["openssh"], "vendors": ["openbsd"],
+      "affected": [{"kind": "cpe",
+                    "cpe": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*",
+                    "vendor": "openbsd", "product": "openssh",
+                    "start_including": "9.0", "start_excluding": null,
+                    "end_including": "9.7p1", "end_excluding": null}],
+      "sources": ["nvd"],
+      "source_urls": ["https://nvd.nist.gov/vuln/detail/CVE-2099-0003"]
+    },
+    {
+      "id": "CVE-2099-0004", "cve": "CVE-2099-0004", "source": "kev",
+      "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "summary": "Acme Appliance Command Injection (Acme / Appliance) - fixture",
+      "published": "2026-01-01", "kev": true, "ransomware": true, "analyzed": true,
+      "kev_date": "2026-01-01", "required_action": "Apply per vendor guidance.",
+      "cvss_score": null, "cvss_vector": null,
+      "products": ["Appliance"], "vendors": ["Acme"],
+      "affected": [{"kind": "name", "product": "Appliance", "vendor": "Acme"}],
+      "sources": ["kev"],
+      "source_urls": ["https://www.cisa.gov/known-exploited-vulnerabilities-catalog"]
+    }
+  ]
+}

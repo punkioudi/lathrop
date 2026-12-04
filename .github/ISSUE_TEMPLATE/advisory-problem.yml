@@ -1,0 +1,38 @@
+name: Feed / matching / scoring problem
+description: vuln-list missed a match, matched the wrong thing, scored oddly, or rendered badly
+labels: vuln-list, bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do **not** paste a real `advisory.md`, `catalog.json` or `threats.json`:
+        they disclose what runs on your machine and which CVEs are unpatched.
+        Redact, or use a synthetic component (`pkg:generic/demo@1.0.0`).
+  - type: textarea
+    attributes:
+      label: What happened
+      placeholder: >
+        e.g. "KEV CVE-YYYY-NNNN names a product I have installed, and it is
+        reported as not applicable" / "an exact-tier match was rendered as
+        unverified"
+  - type: textarea
+    attributes:
+      label: The data involved
+      description: >
+        purl (redacted if sensitive), the feed item's `affected` entries, the
+        `match_confidence` the pipeline chose, and the section of the report it
+        ended up in.
+  - type: textarea
+    attributes:
+      label: Expected
+      description: which tier / section / score you expected and why
+  - type: textarea
+    attributes:
+      label: Feed and step
+      description: which step (fetch_threats, match_threats, match_vulns, prioritize, apt_targets, render_report) and the exact command
+  - type: textarea
+    attributes:
+      label: Add a fixture instead (preferred)
+      description: >
+        A synthetic entry added to tests/fixtures/ plus an assertion in
+        tests/smoke.sh is the fastest possible fix - it reproduces the bug on CI.

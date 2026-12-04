@@ -1,0 +1,5 @@
+{
+  "_note": "Synthetic fixture: the CVE IDs do not exist.",
+  "generated_at": "2026-01-01T00:00:00+00:00",
+  "cves": ["CVE-2099-0002", "CVE-2099-0004"]
+}

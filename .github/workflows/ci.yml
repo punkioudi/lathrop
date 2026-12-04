@@ -1,0 +1,59 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Optional dependencies (the skills must also run without them)
+        run: python -m pip install --ignore-installed jsonschema PyYAML shellcheck-py || true
+
+      - name: No machine inventory tracked
+        run: make data-leak-check
+
+      - name: Lint
+        run: make lint
+
+      - name: Offline pipeline test
+        run: make test
+
+  # The pipeline is only trustworthy if the prompts and the scripts agree.
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SKILL.md front matter and script references resolve
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+          ok = True
+          for skill in ("system-catalog", "vuln-list"):
+              md = pathlib.Path(skill) / "SKILL.md"
+              text = md.read_text()
+              m = re.match(r"^---\n(.*?)\n---", text, re.S)
+              if not m:
+                  print(f"FAIL {skill}: SKILL.md has no front matter"); ok = False; continue
+              fm = m.group(1)
+              for field in ("name:", "description:"):
+                  if field not in fm:
+                      print(f"FAIL {skill}: front matter missing {field}"); ok = False
+              for ref in set(re.findall(r"\bscripts/[\w.-]+\.(?:py|sh)\b", text)):
+                  if not (pathlib.Path(skill) / ref).exists():
+                      print(f"FAIL {skill}: SKILL.md refers to missing {ref}"); ok = False
+              for f in sorted(p for p in (pathlib.Path(skill) / "scripts").iterdir()
+                              if p.name.endswith((".py", ".sh"))):
+                  if f.name not in text and f.stem not in text:
+                      print(f"warn {skill}: {f.name} is not mentioned in SKILL.md")
+          sys.exit(0 if ok else 1)
+          PY

@@ -1,0 +1,10 @@
+# Paths scanned by collect_apps.sh for language dependencies, jars,
+# and custom-built apps. Keep this list accurate; it is the only place
+# app-level dependencies are discovered.
+paths:
+  - /opt
+  - /srv
+  - /usr/local
+
+# Max unknown components handed to the model in step 3.
+max_unknowns: 25

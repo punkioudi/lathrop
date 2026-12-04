@@ -1,0 +1,31 @@
+{
+  "cache_ttl_s": 21600,
+  "max_threats": 4000,
+  "web_search_budget": 6,
+  "osv_targeted_budget": 40,
+  "kev": {
+    "window_days": 365
+  },
+  "nvd": {
+    "severities": ["CRITICAL"],
+    "window_days": 14,
+    "results_per_page": 200,
+    "max_pages": 5,
+    "min_interval_s": 6.5
+  },
+  "ghsa": {
+    "severities": ["critical", "high"],
+    "window_days": 30,
+    "per_page": 100,
+    "max_pages": 3,
+    "min_interval_s": 1.0
+  },
+
+  "match": {
+    "max_name_matches": 120,
+    "min_name_len": 4,
+    "max_unmapped": 400,
+    "unmapped_note": "no feed covers this ecosystem mechanically - research it in Step 3",
+    "fixed_versions_max": 3
+  }
+}
