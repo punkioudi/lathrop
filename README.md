@@ -1,7 +1,7 @@
 # LLM Advisor To Harden Repositories On Premise (LATHROP)
 
 LATHROP tells you **which security updates your own machine actually needs**, and
-nothing more. It is a pair of [Pi](https://pi.dev) agent skills: one lists what is
+nothing more. It is a pair of AI agent skills: one lists what is
 installed and reachable on the machine, the other checks that list against the
 vulnerabilities being reported online right now, and hands you a short report you
 can act on.
@@ -16,8 +16,7 @@ advisory and you decide what to apply.
 
 ## Install
 
-Requires [pi coding agent](https://pi.dev/), Python 3.9+ (standard library only — `jsonschema` and `PyYAML` are used
-when present, both have fallbacks) and a POSIX shell.
+Requires [pi coding agent](https://pi.dev/), Python 3.9+ and a POSIX shell.
 
 ```bash
 git clone https://github.com/punkioudi/lathrop.git
@@ -31,11 +30,7 @@ make uninstall      # removes those symlinks
 Run the skills **on the machine you want checked**, a laptop, a home server, a
 repository host.
 
-1. Open Pi and ask, in plain words:
-
-   > *Build a catalog of this server and tell me what I need to update.*
-
-   Or force the first skill: `/skill:system-catalog`.
+1. Open Pi and run the first skill: `/skill:system-catalog`.
 
 2. Pi builds the inventory, then asks you to run **one** privileged command in
    your own terminal — it cannot use root on your behalf, and this is the only
@@ -45,8 +40,7 @@ repository host.
    sudo system-catalog/scripts/collect_as_root.sh --verify
    ```
 
-3. Pi reads what that command wrote, fills in gaps from the evidence it collected,
-   fetches the current threat feeds, and runs `vuln-list`.
+3. In a new Pi session run `/skill:vuln-list`.
 
 4. You get `vuln-list/data/advisory.md`: what to update and why, what is reachable
    from the network with no fix published, what was checked and ruled out, and how
