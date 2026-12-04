@@ -1,4 +1,4 @@
-# LATHROP — LLM Advisor To Harden Repositories On Premise
+# LLM Advisor To Harden Repositories On Premise (LATHROP)
 
 LATHROP tells you **which security updates your own machine actually needs**, and
 nothing more. It is a pair of [Pi](https://pi.dev) agent skills: one lists what is
