@@ -16,7 +16,7 @@ advisory and you decide what to apply.
 
 ## Install
 
-Requires [pi coding agent](https://pi.dev/), Python 3.9+ and a POSIX shell.
+Requires [pi coding agent](https://pi.dev/) with the pi-web-access extension (or any other agent harness of your choice), Python 3.9+ and a POSIX shell.
 
 ```bash
 git clone https://github.com/punkioudi/lathrop.git
